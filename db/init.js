@@ -6,6 +6,22 @@
 const sequelize = require('./db');
 const Bouquet = require('../models/Bouquet');
 const Order = require('../models/Order');
+const Review = require('../models/Review');
+
+const REVIEWS_SEED = [
+  {
+    author: 'Emma T.',
+    text: '“Flora made my anniversary unforgettable with their beautiful arrangement!”',
+  },
+  {
+    author: 'Daniel R.',
+    text: 'Absolutely stunning bouquet! It looked even better than the photo and arrived right on time.',
+  },
+  {
+    author: 'Olivia M.',
+    text: 'The service was exceptional, and the flowers were fresh!',
+  },
+];
 
 const BOUQUETS_SEED = [
   {
@@ -204,6 +220,10 @@ async function init() {
     // Seed bouquets
     await Bouquet.bulkCreate(BOUQUETS_SEED);
     console.log(`✅ Successfully seeded ${BOUQUETS_SEED.length} bouquets`);
+
+    // Seed reviews
+    await Review.bulkCreate(REVIEWS_SEED);
+    console.log(`✅ Successfully seeded ${REVIEWS_SEED.length} reviews`);
 
   } catch (err) {
     console.error('❌ Database initialization error:', err.message);

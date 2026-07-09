@@ -8,6 +8,7 @@ const swaggerUi = require('swagger-ui-express');
 const config = require('./config');
 const bouquetsRouter = require('./routes/bouquets');
 const ordersRouter = require('./routes/orders');
+const reviewsRouter = require('./routes/reviews');
 const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
@@ -45,6 +46,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 // ─── Routes ────────────────────────────────────────────────────
 app.use('/api/bouquets', bouquetsRouter);
 app.use('/api/orders', ordersRouter);
+app.use('/api/reviews', reviewsRouter);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
