@@ -2,10 +2,19 @@ const config = require('./config');
 const app = require('./app');
 const pool = require('./db/db');
 
+// Import models so they are registered in Sequelize before sync
+require('./models/Bouquet');
+require('./models/Order');
+require('./models/Review');
+
 async function start() {
   try {
-    await pool.query('SELECT 1');
+    await pool.authenticate();
     console.log('Database connection successful');
+
+    // Automatically sync models (creates missing tables)
+    await pool.sync();
+    console.log('Database tables synchronized');
 
     app.listen(config.port, () => {
       console.log(`\n🌸 Flora API is running!`);
